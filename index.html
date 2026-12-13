@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「解」優雜貨店：了解他人、理解他人</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=ZCOOL+KuaiLe&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+
+:root {
+  --board-bg: #fcfdfa;
+  --ink: #253038;
+  --muted: #687682;
+  --line: #253038;
+  --soft-line: rgba(37, 48, 56, 0.22);
+  --sun: #ffe484;
+  --mint: #c9f0df;
+  --peach: #ffd6c9;
+  --sky: #cde7ff;
+  --lavender: #e6dcff;
+  --card-bg: #ffffff;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px 56px;
+  background-color: var(--board-bg);
+  color: var(--ink);
+  font-family: "Patrick Hand", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  background-image:
+    radial-gradient(rgba(37, 48, 56, 0.14) 1.2px, transparent 1.2px),
+    linear-gradient(to right, rgba(37, 48, 56, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 48, 56, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px, 96px 96px, 96px 96px;
+  overflow-x: hidden;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}
+
+.hand-title {
+  font-family: "ZCOOL KuaiLe", "Patrick Hand", "Noto Sans TC", sans-serif;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* 角落火柴人裝飾 */
+.corner-stick {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.9;
+}
+.corner-stick.tl { top: 14px; left: 12px; width: 72px; }
+.corner-stick.tr { top: 18px; right: 14px; width: 76px; }
+.corner-stick.bl { bottom: 14px; left: 14px; width: 78px; }
+.corner-stick.br { bottom: 16px; right: 14px; width: 82px; }
+
+/* 頁首 */
+header {
+  text-align: center;
+  background: var(--card-bg);
+  border: 2.5px solid var(--line);
+  border-radius: 22px 26px 20px 28px;
+  padding: 24px 20px 20px;
+  margin-bottom: 24px;
+  box-shadow: 5px 6px 0 var(--line);
+  position: relative;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 44px);
+  letter-spacing: 2px;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin: 8px 0 6px;
+  font-size: clamp(18px, 3vw, 24px);
+  color: #3b5266;
+  font-weight: 700;
+}
+
+.slogan {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.endpoint-bar {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1.5px dashed var(--soft-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.endpoint-code {
+  background: #f4f7f9;
+  border: 1px solid var(--soft-line);
+  border-radius: 8px;
+  padding: 3px 8px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-block;
+  max-width: 420px;
+  vertical-align: bottom;
+}
+
+/* 主要左右雙欄（第一部分在左、第二部分在右/主區） */
+.main-grid {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+@media (max-width: 880px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+  .corner-stick {
+    display: none;
+  }
+}
+
+.panel {
+  background: var(--card-bg);
+  border: 2.5px solid var(--line);
+  border-radius: 20px 24px 18px 22px;
+  padding: 20px;
+  margin-bottom: 22px;
+  box-shadow: 4px 5px 0 var(--line);
+  position: relative;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 21px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  font-size: 12px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--sun);
+  font-weight: 700;
+}
+
+.hint {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* 搜尋列 */
+.search-box {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fffdf5;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.search-box input:focus {
+  outline: none;
+  background: #ffffff;
+  box-shadow: 2px 2px 0 var(--sun);
+}
+
+.btn {
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--ink);
+  padding: 9px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 2px 3px 0 var(--line);
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  background: #fff9df;
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--line);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  background: var(--sun);
+}
+
+.btn.mint {
+  background: var(--mint);
+}
+
+.btn.peach {
+  background: var(--peach);
+}
+
+.btn.small {
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 9px;
+}
+
+/* 第一部分：學生圖片結果 */
+.photo-result {
+  border: 2px dashed var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  background: #fcfef9;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.photo-cards {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+  gap: 12px;
+}
+
+.student-card {
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 8px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  text-align: center;
+}
+
+.student-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 3px 3px 0 var(--line);
+}
+
+.student-card.active {
+  background: var(--sky);
+  box-shadow: 3px 3px 0 var(--line);
+}
+
+.student-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  display: block;
+  background: #f3f6f8;
+}
+
+.student-name {
+  margin-top: 7px;
+  font-weight: 700;
+  font-size: 15px;
+  word-break: break-word;
+}
+
+/* 第二部分：小學生煩惱列表 */
+.toolbar-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  align-items: center;
+}
+
+.toolbar-row input {
+  flex: 1;
+  min-width: 180px;
+  padding: 8px 12px;
+  border: 2px solid var(--line);
+  border-radius: 11px;
+  font-size: 14px;
+}
+
+.worries-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.worry-card {
+  border: 2px solid var(--line);
+  border-radius: 15px;
+  padding: 13px 15px;
+  background: #fffdf7;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.worry-card:nth-child(3n+1) { background: #fffdf5; }
+.worry-card:nth-child(3n+2) { background: #f5fcf9; }
+.worry-card:nth-child(3n) { background: #fff7f5; }
+
+.worry-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 3px 3px 0 var(--line);
+}
+
+.worry-card.selected {
+  border-width: 2.5px;
+  background: var(--sun) !important;
+  box-shadow: 3px 3px 0 var(--line);
+}
+
+.worry-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.worry-author {
+  font-weight: 700;
+  font-size: 16px;
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.worry-time {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.worry-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 第三部分：小老師回覆 */
+.selected-target {
+  background: var(--lavender);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 15px;
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.field textarea {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.status-msg {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 20px;
+}
+
+.status-msg.ok { color: #1b6b48; }
+.status-msg.err { color: #b42318; }
+.status-msg.info { color: #365370; }
+
+/* 已回覆紀錄 */
+.history-list {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.history-item {
+  border: 1.8px solid var(--line);
+  border-radius: 13px;
+  padding: 11px 14px;
+  background: #f9fcff;
+}
+
+.history-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 5px;
+  flex-wrap: wrap;
+}
+
+.history-reply {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.empty-box {
+  color: var(--muted);
+  font-size: 14px;
+  padding: 18px 10px;
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 18px;
+}
+</style>
+</head>
+<body>
+
+<!-- 四個角落的可愛火柴人插畫 -->
+<svg class="corner-stick tl" viewBox="0 0 80 80" fill="none" stroke="#253038" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="40" cy="18" r="8" fill="#ffe484"/>
+  <line x1="40" y1="26" x2="40" y2="50"/>
+  <path d="M40 33 L20 22"/>
+  <path d="M40 33 L60 40"/>
+  <path d="M40 50 L27 70"/>
+  <path d="M40 50 L53 70"/>
+  <circle cx="37" cy="17" r="1.2" fill="#253038"/>
+  <circle cx="43" cy="17" r="1.2" fill="#253038"/>
+  <path d="M37 21 Q40 24 43 21"/>
+</svg>
+
+<svg class="corner-stick tr" viewBox="0 0 80 80" fill="none" stroke="#253038" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="40" cy="18" r="8" fill="#cde7ff"/>
+  <line x1="40" y1="26" x2="40" y2="50"/>
+  <path d="M40 34 L22 42"/>
+  <path d="M40 34 L62 24"/>
+  <path d="M40 50 L28 70"/>
+  <path d="M40 50 L52 70"/>
+  <circle cx="37" cy="17" r="1.2" fill="#253038"/>
+  <circle cx="43" cy="17" r="1.2" fill="#253038"/>
+  <circle cx="40" cy="21" r="2"/>
+</svg>
+
+<svg class="corner-stick bl" viewBox="0 0 80 80" fill="none" stroke="#253038" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="36" cy="20" r="8" fill="#c9f0df"/>
+  <line x1="36" y1="28" x2="36" y2="52"/>
+  <path d="M36 36 L58 32"/>
+  <path d="M36 36 L20 46"/>
+  <path d="M36 52 L24 72"/>
+  <path d="M36 52 L48 72"/>
+  <path d="M62 28 C62 24 68 24 68 28 C68 32 62 36 62 36 C62 36 56 32 56 28 C56 24 62 24 62 28 Z" fill="#ffd6c9"/>
+</svg>
+
+<svg class="corner-stick br" viewBox="0 0 80 80" fill="none" stroke="#253038" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="44" cy="20" r="8" fill="#ffd6c9"/>
+  <line x1="44" y1="28" x2="44" y2="52"/>
+  <path d="M44 35 L24 26"/>
+  <path d="M44 35 L62 26"/>
+  <path d="M44 52 L32 72"/>
+  <path d="M44 52 L56 72"/>
+  <circle cx="41" cy="19" r="1.2" fill="#253038"/>
+  <circle cx="47" cy="19" r="1.2" fill="#253038"/>
+  <path d="M40 23 Q44 27 48 23"/>
+</svg>
+
+<div class="container">
+  <header>
+    <div class="header-row">
+      <!-- 標題旁小火柴人 -->
+      <svg width="46" height="46" viewBox="0 0 60 60" fill="none" stroke="#253038" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="30" cy="14" r="7" fill="#ffe484"/>
+        <line x1="30" y1="21" x2="30" y2="40"/>
+        <path d="M30 27 L15 20"/>
+        <path d="M30 27 L45 34"/>
+        <path d="M30 40 L20 55"/>
+        <path d="M30 40 L40 55"/>
+      </svg>
+      <h1 class="hand-title">「解」優雜貨店</h1>
+      <svg width="46" height="46" viewBox="0 0 60 60" fill="none" stroke="#253038" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="30" cy="14" r="7" fill="#c9f0df"/>
+        <line x1="30" y1="21" x2="30" y2="40"/>
+        <path d="M30 27 L15 34"/>
+        <path d="M30 27 L45 20"/>
+        <path d="M30 40 L20 55"/>
+        <path d="M30 40 L40 55"/>
+      </svg>
+    </div>
+    <div class="subtitle">了解他人、理解他人</div>
+    <p class="slogan">白板上的小紙條與火柴人小幫手 · 聽見小學生的心聲，溫柔回覆每一份煩惱</p>
+    <div class="endpoint-bar">
+      <span>Google Apps Script 連線：</span>
+      <span class="endpoint-code" id="endpointDisplay"></span>
+      <button class="btn small" onclick="refreshAll()">全部重新整理</button>
+    </div>
+  </header>
+
+  <div class="main-grid">
+    <!-- 第一部分（左側）：搜尋圖片欄 -->
+    <section class="panel" id="part1">
+      <div class="panel-header">
+        <h2 class="hand-title">① 找找我的小學生</h2>
+        <span class="badge">圖片搜尋</span>
+      </div>
+      <p class="hint">輸入小學生名字搜尋他的圖片檔案（來自 Google Apps Script）。點選圖片可帶入對應小學生與篩選煩惱。</p>
+
+      <div class="search-box">
+        <input type="text" id="photoSearchInput" placeholder="輸入小學生名字..." onkeydown="if(event.key==='Enter') searchStudentPhoto()">
+        <button class="btn primary" onclick="searchStudentPhoto()">搜尋</button>
+      </div>
+      <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+        <button class="btn small" onclick="loadAllStudentPhotos()">顯示全部圖片</button>
+        <button class="btn small" onclick="clearPhotoFilter()">清除搜尋</button>
+      </div>
+
+      <div class="photo-result" id="photoResult">
+        <div class="empty-box">輸入名字按「搜尋」，或按「顯示全部圖片」。</div>
+      </div>
+      <div class="status-msg info" id="photoStatus"></div>
+    </section>
+
+    <!-- 第二部分：小朋友已傳送的「小學生煩惱」 -->
+    <section class="panel" id="part2">
+      <div class="panel-header">
+        <h2 class="hand-title">② 小學生煩惱留言板</h2>
+        <span class="badge" id="worryCountBadge">0 則煩惱</span>
+      </div>
+      <p class="hint">這裡顯示小朋友已經傳送的煩惱（來自 Google Apps Script）。點擊任一則煩惱卡片，即可在下方進行回覆。</p>
+
+      <div class="toolbar-row">
+        <input type="text" id="worryFilterInput" placeholder="依名字或關鍵字篩選煩惱..." oninput="renderWorries()">
+        <button class="btn mint small" onclick="loadWorries()">重新載入煩惱</button>
+      </div>
+
+      <div class="worries-list" id="worriesList">
+        <div class="empty-box">正在載入小學生煩惱...</div>
+      </div>
+      <div class="status-msg info" id="worryStatus"></div>
+    </section>
+  </div>
+
+  <!-- 第三部分：小老師回覆、解決小學生的煩惱 -->
+  <section class="panel" id="part3">
+    <div class="panel-header">
+      <h2 class="hand-title">③ 小老師回覆與解憂</h2>
+      <span class="badge">小天使 × 小主人</span>
+    </div>
+    <p class="hint">就像小天使與小主人一樣，針對你的小學生或選中的煩惱寫下暖心回覆並送出。</p>
+
+    <div class="selected-target" id="selectedTargetBox">
+      <div>
+        <strong>目前選取對象：</strong><span id="targetStudentLabel">尚未選擇（可直接填寫或點擊上方圖片／煩惱）</span><br>
+        <small id="targetWorryLabel" style="color:var(--muted);">尚未選取特定煩惱</small>
+      </div>
+      <button class="btn small" onclick="clearTargetSelection()">取消選取</button>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label for="teacherNameInput">我的名字（小老師）</label>
+        <input type="text" id="teacherNameInput" placeholder="例如：小老師阿明">
+      </div>
+      <div class="field">
+        <label for="targetStudentInput">小學生名字</label>
+        <input type="text" id="targetStudentInput" placeholder="例如：小明">
+      </div>
+    </div>
+
+    <div class="field" style="margin-bottom:12px;">
+      <label for="replyTextarea">想對小學生說的話 / 解憂回覆</label>
+      <textarea id="replyTextarea" placeholder="寫下你的鼓勵、建議或陪伴的話語吧..."></textarea>
+    </div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+      <button class="btn primary" id="sendReplyBtn" onclick="sendReply()">送出回覆</button>
+      <button class="btn peach" onclick="clearReplyForm()">清空輸入</button>
+    </div>
+
+    <div class="status-msg" id="replyStatus"></div>
+
+    <hr style="border:none; border-top:1.5px dashed var(--soft-line); margin:20px 0 14px;">
+
+    <div class="panel-header" style="margin-bottom:8px;">
+      <h3 class="hand-title" style="margin:0; font-size:18px;">已送出的回覆紀錄（本機保存）</h3>
+      <button class="btn small" onclick="clearReplyHistory()">清空紀錄</button>
+    </div>
+    <div class="history-list" id="replyHistoryList"></div>
+  </section>
+
+  <footer>
+    「解」優雜貨店：了解他人、理解他人 · 適合部署於 GitHub Pages
+  </footer>
+</div>
+
+<script>
+const GAS_URL = "https://script.google.com/a/macros/mail.jkes.tyc.edu.tw/s/AKfycbxAzvCqmtnrHPlaLeuQLUpri7Gq2A0SwLnFE6Qs6IMuJ-wqf9-y6V0Q8-CEkez32RSa/exec";
+const HISTORY_STORAGE_KEY = "jieyou_teacher_replies_v1";
+
+document.getElementById("endpointDisplay").textContent = GAS_URL;
+
+let allPhotos = [];
+let filteredPhotos = [];
+let allWorries = [];
+let selectedStudentName = "";
+let selectedWorryObj = null;
+
+// ==========================================
+// 通用抓取與多欄位相容解析工具
+// ==========================================
+async function fetchJsonWithFallback(urls) {
+  let lastError = null;
+  for (const url of urls) {
+    try {
+      const res = await fetch(url, { method: "GET", cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const text = await res.text();
+      const data = JSON.parse(text);
+      return data;
+    } catch (err) {
+      lastError = err;
+    }
+  }
+  throw lastError || new Error("無法連線至 Google Apps Script");
+}
+
+function extractArray(data, keys = []) {
+  if (Array.isArray(data)) return data;
+  if (data && typeof data === "object") {
+    for (const k of keys) {
+      if (Array.isArray(data[k])) return data[k];
+    }
+    if (Array.isArray(data.data)) return data.data;
+    if (Array.isArray(data.items)) return data.items;
+    if (Array.isArray(data.records)) return data.records;
+    if (Array.isArray(data.result)) return data.result;
+  }
+  return [];
+}
+
+function normalizePhotoItem(item) {
+  if (typeof item === "string") {
+    return { name: "未命名", image: item };
+  }
+  const name =
+    item.name || item.studentName || item.student || item.title || item["姓名"] || item["名字"] || "未命名";
+  let image =
+    item.image || item.imageUrl || item.photo || item.photoUrl || item.url || item.img || item.src || item.base64 || "";
+  if (image && !image.startsWith("http") && !image.startsWith("data:image")) {
+    // 若 GAS 回傳純 base64 字串
+    if (image.length > 100) {
+      image = "data:image/jpeg;base64," + image;
+    }
+  }
+  return { name: String(name), image: String(image) };
+}
+
+function normalizeWorryItem(item, index) {
+  const studentName =
+    item.studentName || item.name || item.student || item.author || item["姓名"] || item["名字"] || "匿名小學生";
+  const worry =
+    item.worry || item.content || item.message || item.trouble || item.question || item.text || item["煩惱"] || item["內容"] || "";
+  const time =
+    item.time || item.timestamp || item.date || item.createdAt || item["時間"] || "";
+  const id =
+    item.id || item.worryId || item.row || ("worry_" + index);
+  return {
+    id: String(id),
+    studentName: String(studentName),
+    worry: String(worry),
+    time: time ? String(time) : "",
+    raw: item
+  };
+}
+
+// ==========================================
+// 第一部分：搜尋小學生圖片
+// ==========================================
+function setPhotoStatus(msg, type = "info") {
+  const el = document.getElementById("photoStatus");
+  el.textContent = msg;
+  el.className = "status-msg " + type;
+}
+
+async function fetchPhotosFromGAS(queryName = "") {
+  const encoded = encodeURIComponent(queryName.trim());
+  const urls = [
+    `${GAS_URL}?action=getStudentPhoto&name=${encoded}&q=${encoded}`,
+    `${GAS_URL}?action=getPhoto&name=${encoded}&q=${encoded}`,
+    `${GAS_URL}?type=photo&name=${encoded}&q=${encoded}`,
+    `${GAS_URL}?mode=photo&name=${encoded}&q=${encoded}`,
+    `${GAS_URL}?name=${encoded}`
+  ];
+  const data = await fetchJsonWithFallback(urls);
+  let list = extractArray(data, ["photos", "images", "students", "photoList"]);
+  if (!list.length && data && typeof data === "object" && (data.image || data.imageUrl || data.photo || data.url)) {
+    list = [data];
+  }
+  return list.map(normalizePhotoItem).filter(p => p.name || p.image);
+}
+
+async function searchStudentPhoto() {
+  const keyword = document.getElementById("photoSearchInput").value.trim();
+  if (!keyword) {
+    loadAllStudentPhotos();
+    return;
+  }
+  setPhotoStatus("搜尋中...", "info");
+  try {
+    let list = await fetchPhotosFromGAS(keyword);
+    if (allPhotos.length > 0) {
+      const localMatches = allPhotos.filter(p => p.name.toLowerCase().includes(keyword.toLowerCase()));
+      if (!list.length && localMatches.length) list = localMatches;
+    }
+    filteredPhotos = list;
+    renderPhotoCards(filteredPhotos);
+    setPhotoStatus(
+      list.length ? `找到 ${list.length} 筆符合「${keyword}」的圖片` : `找不到「${keyword}」的圖片`,
+      list.length ? "ok" : "info"
+    );
+  } catch (err) {
+    console.error(err);
+    setPhotoStatus("讀取圖片失敗，請確認 Google Apps Script 權限與回傳格式。", "err");
+  }
+}
+
+async function loadAllStudentPhotos() {
+  setPhotoStatus("載入全部圖片中...", "info");
+  try {
+    const list = await fetchPhotosFromGAS("");
+    allPhotos = list;
+    filteredPhotos = list;
+    renderPhotoCards(filteredPhotos);
+    setPhotoStatus(`共載入 ${list.length} 張小學生圖片`, "ok");
+  } catch (err) {
+    console.error(err);
+    setPhotoStatus("讀取圖片失敗，請確認 Google Apps Script 網址與部署設定。", "err");
+  }
+}
+
+function clearPhotoFilter() {
+  document.getElementById("photoSearchInput").value = "";
+  filteredPhotos = allPhotos;
+  renderPhotoCards(filteredPhotos);
+  setPhotoStatus("", "info");
+}
+
+function renderPhotoCards(list) {
+  const container = document.getElementById("photoResult");
+  if (!list || list.length === 0) {
+    container.innerHTML = '<div class="empty-box">目前沒有符合的圖片檔案</div>';
+    return;
+  }
+  container.innerHTML = "";
+  const grid = document.createElement("div");
+  grid.className = "photo-cards";
+
+  list.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "student-card" + (selectedStudentName === item.name ? " active" : "");
+
+    const img = document.createElement("img");
+    img.src = item.image || "";
+    img.alt = item.name;
+    img.onerror = function() {
+      this.alt = item.name + "（圖片載入失敗）";
+    };
+
+    const nameEl = document.createElement("div");
+    nameEl.className = "student-name";
+    nameEl.textContent = item.name;
+
+    card.appendChild(img);
+    card.appendChild(nameEl);
+
+    card.onclick = () => {
+      selectStudent(item.name);
+      document.getElementById("worryFilterInput").value = item.name;
+      renderWorries();
+    };
+
+    grid.appendChild(card);
+  });
+
+  container.appendChild(grid);
+}
+
+// ==========================================
+// 第二部分：小朋友已傳送的「小學生煩惱」
+// ==========================================
+function setWorryStatus(msg, type = "info") {
+  const el = document.getElementById("worryStatus");
+  el.textContent = msg;
+  el.className = "status-msg " + type;
+}
+
+async function loadWorries() {
+  setWorryStatus("正在載入小學生煩惱...", "info");
+  const urls = [
+    `${GAS_URL}?action=getWorries`,
+    `${GAS_URL}?action=getTroubles`,
+    `${GAS_URL}?type=worries`,
+    `${GAS_URL}?mode=worries`,
+    GAS_URL
+  ];
+  try {
+    const data = await fetchJsonWithFallback(urls);
+    const rawList = extractArray(data, ["worries", "troubles", "messages", "list"]);
+    allWorries = rawList
+      .map(normalizeWorryItem)
+      .filter(w => w.worry.trim() !== "" || w.studentName !== "匿名小學生");
+    renderWorries();
+    setWorryStatus(`已載入 ${allWorries.length} 則小學生煩惱`, "ok");
+  } catch (err) {
+    console.error(err);
+    document.getElementById("worriesList").innerHTML =
+      '<div class="empty-box">無法取得煩惱資料，請確認 Google Apps Script 是否已部署為「任何人」可存取。</div>';
+    setWorryStatus("載入煩惱失敗", "err");
+  }
+}
+
+function renderWorries() {
+  const listEl = document.getElementById("worriesList");
+  const keyword = (document.getElementById("worryFilterInput").value || "").trim().toLowerCase();
+
+  const visible = allWorries.filter(w => {
+    if (!keyword) return true;
+    return (
+      w.studentName.toLowerCase().includes(keyword) ||
+      w.worry.toLowerCase().includes(keyword)
+    );
+  });
+
+  document.getElementById("worryCountBadge").textContent = `${visible.length} 則煩惱`;
+
+  if (visible.length === 0) {
+    listEl.innerHTML = '<div class="empty-box">目前沒有符合的小學生煩惱</div>';
+    return;
+  }
+
+  listEl.innerHTML = "";
+  visible.forEach(item => {
+    const card = document.createElement("div");
+    const isSelected = selectedWorryObj && selectedWorryObj.id === item.id && selectedWorryObj.worry === item.worry;
+    card.className = "worry-card" + (isSelected ? " selected" : "");
+
+    const top = document.createElement("div");
+    top.className = "worry-top";
+
+    const author = document.createElement("span");
+    author.className = "worry-author";
+    author.textContent = "小學生：" + item.studentName;
+
+    const time = document.createElement("span");
+    time.className = "worry-time";
+    time.textContent = item.time || "已傳送";
+
+    const p = document.createElement("p");
+    p.className = "worry-text";
+    p.textContent = item.worry;
+
+    top.appendChild(author);
+    top.appendChild(time);
+    card.appendChild(top);
+    card.appendChild(p);
+
+    card.onclick = () => {
+      selectedWorryObj = item;
+      selectStudent(item.studentName);
+      renderWorries();
+      document.getElementById("part3").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+
+    listEl.appendChild(card);
+  });
+}
+
+// ==========================================
+// 第三部分：小老師回覆與解憂
+// ==========================================
+function selectStudent(name) {
+  selectedStudentName = name || "";
+  document.getElementById("targetStudentInput").value = selectedStudentName;
+  updateSelectedTargetUI();
+  renderPhotoCards(filteredPhotos);
+}
+
+function clearTargetSelection() {
+  selectedStudentName = "";
+  selectedWorryObj = null;
+  document.getElementById("targetStudentInput").value = "";
+  updateSelectedTargetUI();
+  renderPhotoCards(filteredPhotos);
+  renderWorries();
+}
+
+function updateSelectedTargetUI() {
+  const stuVal = document.getElementById("targetStudentInput").value.trim() || selectedStudentName;
+  document.getElementById("targetStudentLabel").textContent = stuVal ? `${stuVal}（小學生）` : "尚未選擇";
+  document.getElementById("targetWorryLabel").textContent = selectedWorryObj
+    ? `選取煩惱：「${selectedWorryObj.worry}」`
+    : "尚未選取特定煩惱";
+}
+
+document.getElementById("targetStudentInput").addEventListener("input", function() {
+  selectedStudentName = this.value.trim();
+  updateSelectedTargetUI();
+});
+
+function setReplyStatus(msg, type = "info") {
+  const el = document.getElementById("replyStatus");
+  el.textContent = msg;
+  el.className = "status-msg " + type;
+}
+
+async function sendReply() {
+  const teacherName = document.getElementById("teacherNameInput").value.trim() || "匿名小老師";
+  const studentName = document.getElementById("targetStudentInput").value.trim();
+  const replyText = document.getElementById("replyTextarea").value.trim();
+
+  if (!studentName) {
+    setReplyStatus("請先填寫或選擇「小學生名字」喔！", "err");
+    return;
+  }
+  if (!replyText) {
+    setReplyStatus("請輸入你想回覆給小學生的內容！", "err");
+    return;
+  }
+
+  const btn = document.getElementById("sendReplyBtn");
+  btn.disabled = true;
+  setReplyStatus("正在傳送回覆給 Google Apps Script...", "info");
+
+  const payload = {
+    action: "replyWorry",
+    teacherName,
+    studentName,
+    worryId: selectedWorryObj ? selectedWorryObj.id : "",
+    worryText: selectedWorryObj ? selectedWorryObj.worry : "",
+    reply: replyText,
+    timestamp: new Date().toLocaleString("zh-TW")
+  };
+
+  try {
+    // 採 no-cors 表單參數方式送出，相容多數 GAS doPost(e)
+    const formData = new URLSearchParams();
+    Object.entries(payload).forEach(([k, v]) => formData.append(k, v));
+
+    await fetch(GAS_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+      body: formData.toString()
+    });
+
+    saveReplyHistory({
+      id: Date.now(),
+      teacherName,
+      studentName,
+      worryText: payload.worryText,
+      reply: replyText,
+      time: payload.timestamp
+    });
+
+    document.getElementById("replyTextarea").value = "";
+    setReplyStatus("回覆已送出，並已記錄在下方「已送出的回覆紀錄」！", "ok");
+  } catch (err) {
+    console.error(err);
+    setReplyStatus("傳送時發生網路錯誤，請稍後再試。", "err");
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function clearReplyForm() {
+  document.getElementById("replyTextarea").value = "";
+  setReplyStatus("", "info");
+}
+
+function getReplyHistory() {
+  try {
+    return JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveReplyHistory(entry) {
+  const list = getReplyHistory();
+  list.unshift(entry);
+  localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(list));
+  renderReplyHistory();
+}
+
+function renderReplyHistory() {
+  const container = document.getElementById("replyHistoryList");
+  const list = getReplyHistory();
+
+  if (list.length === 0) {
+    container.innerHTML = '<div class="empty-box">目前還沒有已送出的回覆紀錄</div>';
+    return;
+  }
+
+  container.innerHTML = "";
+  list.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "history-item";
+
+    const meta = document.createElement("div");
+    meta.className = "history-meta";
+    meta.textContent = `小老師「${item.teacherName}」→ 回覆給「${item.studentName}」 · ${item.time}`;
+
+    const p = document.createElement("p");
+    p.className = "history-reply";
+    p.textContent = item.reply;
+
+    div.appendChild(meta);
+    if (item.worryText) {
+      const w = document.createElement("div");
+      w.style.fontSize = "12px";
+      w.style.color = "#687682";
+      w.style.marginBottom = "4px";
+      w.textContent = "原煩惱：" + item.worryText;
+      div.appendChild(w);
+    }
+    div.appendChild(p);
+    container.appendChild(div);
+  });
+}
+
+function clearReplyHistory() {
+  if (!confirm("確定要清空本機的已送出回覆紀錄嗎？")) return;
+  localStorage.removeItem(HISTORY_STORAGE_KEY);
+  renderReplyHistory();
+}
+
+function refreshAll() {
+  loadAllStudentPhotos();
+  loadWorries();
+}
+
+// 初始化
+renderReplyHistory();
+updateSelectedTargetUI();
+refreshAll();
+</script>
+</body>
+</html>
